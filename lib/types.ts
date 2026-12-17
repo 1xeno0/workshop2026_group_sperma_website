@@ -1,0 +1,8 @@
+export type Indicator = { key: string; label: string; unit: string; description: string };
+export type DatasetMeta = { id: string; folder: string; name: string; source_name: string; source_url: string; data_url: string; license: string; description: string; indicators: Indicator[]; hypotheses: string[]; coverage: { countries: number; year_min: number; year_max: number; rows: number } };
+export type PanelRow = { iso3: string; name: string; region: string | null; year: number; co2_per_capita: number | null; energy_per_capita: number | null; renewables_share_energy: number | null; renewables_share_elec: number | null; gdp_per_capita: number | null; life_expectancy: number | null; poverty_rate: number | null; gini: number | null };
+export type Hypothesis = { id: "H1"|"H2"|"H3"|"H4"|"H4b"|"H5"; source: string; target: string; title: string; claim: string; expected_sign: "+"|"−"|"+ then −"; method: string; x_label: string; y_label: string; x_log: boolean; y_log: boolean; n: number; r: number; r2: number; p: number; beta: number | null; supported: boolean; verdict: string; plain_summary: string };
+export type ScatterPoint = { iso3: string; name: string; region: string | null; year: number; x: number; y: number; z?: number | null };
+export type GraphNode = { id: string; kind: "key" | "dataset" | "indicator"; label: string; dataset_id?: string; source_url?: string; description?: string; degree?: number };
+export type GraphEdge = { id: string; source: string; target: string; kind: "join" | "provides" | "hypothesis"; hypothesis?: Hypothesis["id"]; expected_sign?: string; label: string; weight?: number; supported?: boolean; plain_summary?: string };
+export type Graph = { nodes: GraphNode[]; edges: GraphEdge[]; central_node: string };
