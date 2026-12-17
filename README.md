@@ -4,21 +4,22 @@ Project page for the Workshop 2026 project (Option B). It shows five Our World i
 **country ISO-3 × year**, a graph of datasets → indicators → hypothesis arrows (H1–H5), one panel per hypothesis
 with a scatter plot, and a conclusion derived from the results.
 
-All data comes from the Flask backend in the data repository (`workshop2026_group_sperma`); the page fetches it
-in the browser, so nothing is baked in at build time.
+All data comes from the Flask backend in the data repository (`workshop2026_group_sperma`). The browser calls this
+site's own `/api/*`, and Next.js proxies it (rewrite in `next.config.ts`) to the Flask API at `API_URL`. The proxy runs
+server-side, so the API can be plain `http://` while the site is served over HTTPS, and no CORS setup is needed.
 
 ## Run it
 
 1. Start the API in the **data** repository:
 
    ```bash
-   .venv/bin/python -m api.server   # http://localhost:7788
+   python3 api.py   # http://localhost:7788
    ```
 
 2. Configure the API address and start the website here:
 
    ```bash
-   cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:7788
+   cp .env.example .env.local   # API_URL=http://localhost:7788
    npm install
    npm run dev
    ```
@@ -30,13 +31,14 @@ in the browser, so nothing is baked in at build time.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://localhost:7788` | Base URL of the data API, no trailing slash. `NEXT_PUBLIC_*` values are inlined into the browser bundle at build time, so changing it requires a rebuild/redeploy. |
+| `API_URL` | `http://localhost:7788` | Flask API that `/api/*` is proxied to, no trailing slash. Read by `next.config.ts` at build time, so changing it requires a rebuild/redeploy. |
 
-## Hosting
+## Hosting (Vercel + API on your own server)
 
-Deploy on Vercel (or any Next.js host): import the repo, set `NEXT_PUBLIC_API_URL` to the deployed API URL
-(e.g. `https://sperma-api.onrender.com`) under Project → Settings → Environment Variables, and redeploy. The API
-must list the website's origin in its `CORS_ORIGINS` env variable.
+1. On the server, in the data repo: `HOST=0.0.0.0 python3 api.py` and open port 7788 in the firewall.
+   Check `http://<server-ip>:7788/api/health`.
+2. Vercel → Project → Settings → Environment Variables: `API_URL=http://<server-ip>:7788` (Production + Preview).
+3. Redeploy (Deployments → ⋯ → Redeploy). Check `https://<your-site>.vercel.app/api/health` returns `{"status":"ok",…}`.
 
 ## Page sections
 

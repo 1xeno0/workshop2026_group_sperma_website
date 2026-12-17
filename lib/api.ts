@@ -1,9 +1,9 @@
 import type { DatasetMeta, Graph, Hypothesis, PanelRow, ScatterPoint } from "@/lib/types";
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:7788").replace(/\/+$/, "");
-
+// Requests go to this site's own /api/*, which next.config.ts rewrites (proxies) to the Flask API at API_URL.
+// Same origin, so it works from an HTTPS deployment even when the API itself is plain http.
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+  const res = await fetch(path, { cache: "no-store" });
   if (!res.ok) throw new Error(`API ${path} failed: ${res.status} ${res.statusText}`);
   return (await res.json()) as T;
 }

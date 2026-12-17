@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_BASE, getDatasets, getGraph, getHypotheses } from "@/lib/api";
+import { getDatasets, getGraph, getHypotheses } from "@/lib/api";
 import type { DatasetMeta, Graph, Hypothesis } from "@/lib/types";
 import { DatasetCard } from "./DatasetCard";
 import { GraphView } from "./GraphView";
@@ -97,7 +97,7 @@ function Loading() {
     <div role="status" aria-live="polite" className="flex flex-col gap-6">
       <p className="text-zinc-600 dark:text-zinc-400">
         <span className="mr-2 inline-block size-3 animate-pulse rounded-full bg-blue-500 align-middle" />
-        Loading data from the API at <code className="font-mono">{API_BASE}</code>…
+        Loading data from the API…
       </p>
       <div className="grid gap-5 md:grid-cols-3">
         {[0, 1, 2].map((i) => (
@@ -117,11 +117,11 @@ function ApiError({ message, onRetry }: { message: string; onRetry: () => void }
     >
       <h2 className="text-lg font-semibold">API not reachable</h2>
       <p className="mt-2">
-        The website could not load data from <code className="font-mono">{API_BASE}</code>. Start the API in the data
-        repository with:
+        The website could not load data from <code className="font-mono">/api</code> (proxied to the Flask API set in{" "}
+        <code className="font-mono">API_URL</code>). Start the API in the data repository with:
       </p>
       <pre className="mt-3 overflow-x-auto rounded-lg bg-zinc-900 p-3 font-mono text-sm text-zinc-100">
-        .venv/bin/python -m api.server
+        python3 api.py
       </pre>
       <p className="mt-3 text-sm opacity-80">Details: {message}</p>
       <button
