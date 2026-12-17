@@ -37,7 +37,7 @@ export default function Home() {
       </nav>
 
       <main className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-5 py-12">
-        <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_34rem] lg:items-start">
           <div className="flex flex-col gap-4">
             <p className="text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
               Data science workshop 2026
@@ -65,9 +65,9 @@ export default function Home() {
                 Data repo ↗
               </a>
             </div>
-            <ul className="mt-3 flex flex-col divide-y divide-zinc-200 dark:divide-zinc-800">
+            <ul className="mt-3 grid gap-x-6 sm:grid-cols-2">
               {TEAM.map((m) => (
-                <li key={m.github} className="flex flex-col gap-0.5 py-2.5">
+                <li key={m.github} className="flex min-w-0 flex-col gap-0.5 border-t border-zinc-200 py-2.5 dark:border-zinc-800">
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">{m.name}</span>
                   <a
                     href={`https://github.com/${m.github}`}
@@ -77,14 +77,15 @@ export default function Home() {
                   >
                     @{m.github}
                   </a>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-300">{m.dataset}</span>
                   <a
                     href={`${REPO}/commit/${m.commit}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-fit text-xs text-zinc-500 hover:underline dark:text-zinc-400"
+                    className="w-fit font-mono text-xs text-zinc-500 hover:underline dark:text-zinc-400"
                     title="Commit in the data repository"
                   >
-                    {m.dataset} · commit {m.commit.slice(0, 7)} ↗
+                    commit {m.commit.slice(0, 7)} ↗
                   </a>
                 </li>
               ))}
