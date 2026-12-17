@@ -121,7 +121,7 @@ function ApiError({ message, onRetry }: { message: string; onRetry: () => void }
         repository with:
       </p>
       <pre className="mt-3 overflow-x-auto rounded-lg bg-zinc-900 p-3 font-mono text-sm text-zinc-100">
-        .venv/bin/uvicorn api.server:app --port 8000
+        .venv/bin/python -m api.server
       </pre>
       <p className="mt-3 text-sm opacity-80">Details: {message}</p>
       <button

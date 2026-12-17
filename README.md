@@ -4,7 +4,7 @@ Project page for the Workshop 2026 project (Option B). It shows five Our World i
 **country ISO-3 × year**, a graph of datasets → indicators → hypothesis arrows (H1–H5), one panel per hypothesis
 with a scatter plot, and a conclusion derived from the results.
 
-All data comes from the FastAPI backend in the data repository (`workshop2026_group_sperma`); the page fetches it
+All data comes from the Flask backend in the data repository (`workshop2026_group_sperma`); the page fetches it
 in the browser, so nothing is baked in at build time.
 
 ## Run it
@@ -12,12 +12,13 @@ in the browser, so nothing is baked in at build time.
 1. Start the API in the **data** repository:
 
    ```bash
-   .venv/bin/uvicorn api.server:app --port 8000
+   .venv/bin/python -m api.server   # http://localhost:7788
    ```
 
-2. Start the website here:
+2. Configure the API address and start the website here:
 
    ```bash
+   cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:7788
    npm install
    npm run dev
    ```
@@ -25,7 +26,17 @@ in the browser, so nothing is baked in at build time.
 3. Open <http://localhost:3000>. If the API is not running, the page shows an "API not reachable" message with the
    command above.
 
-The API address defaults to `http://localhost:8000`; override it with `NEXT_PUBLIC_API_URL` (see `.env.example`).
+## Environment variables
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:7788` | Base URL of the data API, no trailing slash. `NEXT_PUBLIC_*` values are inlined into the browser bundle at build time, so changing it requires a rebuild/redeploy. |
+
+## Hosting
+
+Deploy on Vercel (or any Next.js host): import the repo, set `NEXT_PUBLIC_API_URL` to the deployed API URL
+(e.g. `https://sperma-api.onrender.com`) under Project → Settings → Environment Variables, and redeploy. The API
+must list the website's origin in its `CORS_ORIGINS` env variable.
 
 ## Page sections
 

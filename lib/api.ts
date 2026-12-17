@@ -1,6 +1,6 @@
 import type { DatasetMeta, Graph, Hypothesis, PanelRow, ScatterPoint } from "@/lib/types";
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:7788").replace(/\/+$/, "");
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
